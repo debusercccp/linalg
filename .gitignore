@@ -1,0 +1,19 @@
+# Artefatti di compilazione Rust / Cargo
+/target/
+Cargo.lock
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Benchmark e profiling
+/perf.data
+/perf.data.old
+/flamegraph.svg
