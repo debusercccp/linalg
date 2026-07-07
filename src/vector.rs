@@ -40,7 +40,7 @@ impl VecN {
 
     /// Norma L∞ (massimo assoluto).
     pub fn norm_linf(&self) -> f64 {
-        self.data.iter().cloned().fold(f64::NEG_INFINITY, f64::max)
+        self.data.iter().map(|x| x.abs()).fold(0.0, f64::max)
     }
 
     /// Versore (vettore normalizzato).
@@ -134,5 +134,17 @@ impl fmt::Display for VecN {
             write!(f, "{:.4}", v)?;
         }
         write!(f, "]")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_norm_linf_con_negativi() {
+        // La norma L∞ è il massimo dei valori assoluti: qui deve essere 5, non 2.
+        let v = VecN::new(vec![-5.0, 2.0, -1.0]);
+        assert_eq!(v.norm_linf(), 5.0);
     }
 }
